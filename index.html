@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayo Mengenal Kecerdasan Artifisial (AI) - Kelas VI SDIT Fajar Ilahi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================================================================
+       VARIABEL TEMA & DESAIN RAMAH ANAK (SDIT FAJAR ILAHI)
+       ======================================================================== */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --secondary: #f59e0b;
+      --secondary-dark: #d97706;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg-page: #f0f9ff;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 10px 25px rgba(2, 132, 199, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========================================================================
+       HALAMAN PEMBUKA (SPLASH SCREEN)
+       ======================================================================== */
+    .splash-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 50%, #bae6fd 100%);
+    }
+
+    .splash-card {
+      background: #ffffff;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(3, 105, 161, 0.25);
+      animation: popIn 0.7s ease-out;
+    }
+
+    .school-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      border: 2px solid #fde68a;
+    }
+
+    .robot-wrapper {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 14px;
+      animation: floatRobot 3s ease-in-out infinite;
+    }
+
+    .robot-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .antenna-bulb {
+      animation: blinkBulb 1.4s infinite alternate;
+    }
+
+    .robot-arm {
+      transform-origin: 68px 158px;
+      animation: waveArm 2s ease-in-out infinite;
+    }
+
+    .splash-title {
+      font-size: 1.9rem;
+      color: var(--primary-dark);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .splash-title span {
+      color: #ea580c;
+    }
+
+    .splash-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+    }
+
+    /* ========================================================================
+       TOMBOL INTERAKTIF
+       ======================================================================== */
+    .btn-primary, .btn-secondary, .btn-success, .btn-outline, .btn-danger {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 24px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+
+    .btn-primary:hover {
+      background: #0ea5e9;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    .btn-large {
+      font-size: 1.2rem;
+      padding: 15px 30px;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--secondary-dark);
+    }
+
+    .btn-secondary:hover {
+      background: #fbbf24;
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .btn-success:hover {
+      background: #22c55e;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #b91c1c;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      min-height: 38px;
+    }
+
+    /* ========================================================================
+       HEADER & NAVIGASI UTAMA
+       ======================================================================== */
+    .top-header {
+      background: var(--primary-dark);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      font-size: 2rem;
+      background: #ffffff;
+      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .brand-school {
+      font-size: 0.85rem;
+      color: #bae6fd;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-icon {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .mobile-only {
+      display: none;
+    }
+
+    .nav-bar {
+      background: #ffffff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-btn {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ========================================================================
+       KONTEN & KARTU
+       ======================================================================== */
+    .content-area {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .section-header-box {
+      background: #ffffff;
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header-box h2 {
+      color: var(--primary-dark);
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: #facc15;
+      color: #713f12;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-text h2 {
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      color: #e0f2fe;
+      margin-bottom: 20px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-graphic {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mini-card-float {
+      background: rgba(255, 255, 255, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-align: center;
+      animation: floatRobot 3s ease-in-out infinite;
+    }
+
+    .mini-card-float.delay-1 { animation-delay: 0.5s; }
+    .mini-card-float.delay-2 { animation-delay: 1s; }
+
+    .section-heading {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .quick-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .qc-icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .quick-card h4 {
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .obj-item {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .obj-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav-action {
+      margin-top: 24px;
+      text-align: right;
+    }
+
+    /* MATERI */
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .chap-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 18px;
+      cursor: pointer;
+    }
+
+    .chap-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chapter-display, .workspace-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .chap-title {
+      color: var(--primary-dark);
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed #bae6fd;
+      padding-bottom: 10px;
+    }
+
+    .concept-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .concept-box h4 {
+      color: #0369a1;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    .compare-table th, .compare-table td {
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .compare-table th {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .sim-box {
+      background: #fefce8;
+      border: 2px solid #fde047;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .flow-node {
+      background: #e0f2fe;
+      border: 2px solid #0284c7;
+      color: #0369a1;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    /* VIDEO & DOKUMEN */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .video-card {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-frame {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #0f172a;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .gdocs-panel {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--secondary);
+    }
+
+    .gdocs-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .doc-btn {
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 14px 22px;
+      border-radius: 14px;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s;
+    }
+
+    .doc-btn:hover { transform: translateY(-2px); }
+    .doc-blue { background: #2563eb; }
+    .doc-green { background: #16a34a; }
+    .doc-amber { background: #d97706; }
+
+    /* AKTIVITAS & PERMAINAN */
+    .activity-tabs, .game-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .act-tab, .game-select-btn {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .act-tab.active, .game-select-btn.active {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary-dark);
+    }
+
+    .item-chip {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .choice-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini-toggle {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-toggle.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #e0f2fe;
+      border: 2px solid #7dd3fc;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .feedback-ok {
+      background: var(--success-bg);
+      color: #14532d;
+      border: 2px solid #86efac;
+    }
+
+    .feedback-warn {
+      background: #fef3c7;
+      color: #78350f;
+      border: 2px solid #fde047;
+    }
+
+    /* KUIS & EVALUASI */
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #bae6fd;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+    }
+
+    .report-box {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 3px solid #22c55e;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px auto;
+    }
+
+    /* ========================================================================
+       TABEL REKAP NILAI LANGSUNG (LIVE SCORE RECAP)
+       ======================================================================== */
+    .recap-panel {
+      margin-top: 28px;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--primary);
+    }
+
+    .recap-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .recap-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .recap-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.94rem;
+    }
+
+    .recap-table th, .recap-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .recap-table th {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+
+    .recap-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .badge-predikat {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* PROFIL */
+    .profile-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-avatar {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .profile-role {
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .profile-details {
+      text-align: left;
+      background: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .detail-row {
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    /* ANIMASI */
+    @keyframes floatRobot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes blinkBulb {
+      0% { fill: #facc15; }
+      100% { fill: #ef4444; }
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIF LAYAR HP & TABLET */
+    @media (max-width: 768px) {
+      .mobile-only {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-bar {
+        display: none;
+        flex-direction: column;
+      }
+
+      .nav-bar.open {
+        display: flex;
+      }
+
+      .hero-banner {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .splash-title {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN PEMBUKA (SPLASH SCREEN) -->
+  <section id="splash-screen" class="splash-container">
+    <div class="splash-card">
+      <div class="school-badge">
+        <span class="badge-icon">🏫</span>
+        <span>SDIT FAJAR ILAHI • KELAS VI</span>
+      </div>
+
+      <!-- Ilustrasi Robot AI Interaktif SVG -->
+      <div class="robot-wrapper" aria-hidden="true">
+        <svg class="robot-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="95" fill="#E0F2FE" />
+          <line x1="110" y1="25" x2="110" y2="52" stroke="#0284C7" stroke-width="6" stroke-linecap="round" />
+          <circle class="antenna-bulb" cx="110" cy="20" r="10" fill="#FACC15" />
+          <rect x="38" y="82" width="16" height="36" rx="8" fill="#38BDF8" />
+          <rect x="166" y="82" width="16" height="36" rx="8" fill="#38BDF8" />
+          <rect x="52" y="52" width="116" height="86" rx="26" fill="#0284C7" />
+          <rect x="64" y="64" width="92" height="54" rx="16" fill="#0F172A" />
+          <circle class="robot-eye" cx="88" cy="88" r="10" fill="#38BDF8" />
+          <circle class="robot-eye" cx="132" cy="88" r="10" fill="#38BDF8" />
+          <circle cx="91" cy="85" r="3" fill="#FFFFFF" />
+          <circle cx="135" cy="85" r="3" fill="#FFFFFF" />
+          <path d="M94 105 Q110 116 126 105" stroke="#4ADE80" stroke-width="4" fill="none" stroke-linecap="round" />
+          <rect x="68" y="144" width="84" height="52" rx="18" fill="#0369A1" />
+          <rect x="86" y="156" width="48" height="26" rx="8" fill="#BAE6FD" />
+          <text x="110" y="174" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#0369A1">AI-VI</text>
+          <path class="robot-arm" d="M68 158 Q40 140 36 118" stroke="#0284C7" stroke-width="10" fill="none" stroke-linecap="round" />
+          <path d="M152 158 Q180 158 184 180" stroke="#0284C7" stroke-width="10" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <h1 class="splash-title">AYO MENGENAL<br /><span>KECERDASAN ARTIFISIAL (AI)</span></h1>
+      <p class="splash-subtitle">
+        Belajar Koding &amp; Kecerdasan Artifisial dengan cara yang seru, interaktif, dan penuh tantangan!
+      </p>
+
+      <button id="btn-start" class="btn-primary btn-large">
+        🚀 MULAI BELAJAR
+      </button>
+    </div>
+  </section>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="main-app" class="app-wrapper hidden">
+    <header class="top-header">
+      <div class="brand-area">
+        <span class="brand-logo">🤖</span>
+        <div>
+          <div class="brand-title">AI Kelas VI</div>
+          <div class="brand-school">SDIT Fajar Ilahi</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-sound" class="btn-icon" title="Suara Efek" aria-label="Suara Efek">🔊</button>
+        <button id="btn-menu-toggle" class="btn-icon mobile-only" aria-label="Buka Menu">☰</button>
+      </div>
+    </header>
+
+    <nav id="main-nav" class="nav-bar">
+      <button class="nav-btn active" data-target="beranda">🏠 Beranda</button>
+      <button class="nav-btn" data-target="tujuan">🎯 Tujuan</button>
+      <button class="nav-btn" data-target="materi">📚 Materi</button>
+      <button class="nav-btn" data-target="video">🎬 Video &amp; Dokumen</button>
+      <button class="nav-btn" data-target="aktivitas">🧩 Aktivitas</button>
+      <button class="nav-btn" data-target="permainan">🎮 Permainan</button>
+      <button class="nav-btn" data-target="kuis">📝 Kuis</button>
+      <button class="nav-btn" data-target="evaluasi">🏆 Evaluasi &amp; Rekap</button>
+      <button class="nav-btn" data-target="profil">👩‍🏫 Profil</button>
+    </nav>
+
+    <main class="content-area">
+      <!-- 1. BERANDA -->
+      <section id="sec-beranda" class="page-section active">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <span class="tag-pill">Mata Pelajaran Koding &amp; AI</span>
+            <h2>Assalamu'alaikum, Sahabat Cerdas! 👋</h2>
+            <p>
+              Selamat datang di media pembelajaran interaktif <strong>SDIT Fajar Ilahi</strong>. Di sini kamu akan diajak mengenal bagaimana komputer bisa belajar, mengenali wajah, hingga menjawab pertanyaan seperti manusia!
+            </p>
+            <div class="hero-buttons">
+              <button class="btn-primary" onclick="navigateTo('tujuan')">🎯 Lihat Tujuan Belajar</button>
+              <button class="btn-secondary" onclick="navigateTo('materi')">📖 Langsung ke Materi</button>
+            </div>
+          </div>
+          <div class="hero-graphic">
+            <div class="mini-card-float">💡 Data + Algoritma = AI</div>
+            <div class="mini-card-float delay-1">🧠 Belajar Pola</div>
+            <div class="mini-card-float delay-2">🛡️ Bijak Berteknologi</div>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Jelajahi Fitur Belajar</h3>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="navigateTo('materi')">
+            <div class="qc-icon">📚</div>
+            <h4>5 Bab Materi Seru</h4>
+            <p>Dilengkapi ilustrasi, simulasi mini, dan contoh nyata sehari-hari.</p>
+          </div>
+          <div class="quick-card" onclick="navigateTo('aktivitas')">
+            <div class="qc-icon">🧩</div>
+            <h4>5 Aktivitas Interaktif</h4>
+            <p>Kelompokkan teknologi AI, susun urutan kerja, dan latih logikamu.</p>
+          </div>
+          <div class="quick-card" onclick="navigateTo('permainan')">
+            <div class="qc-icon">🎮</div>
+            <h4>3 Permainan Edukasi</h4>
+            <p>Kumpulkan skor tertinggi sambil mengasah pemahaman tentang AI.</p>
+          </div>
+          <div class="quick-card" onclick="navigateTo('evaluasi')">
+            <div class="qc-icon">🏆</div>
+            <h4>Kuis, Evaluasi &amp; Rekap</h4>
+            <p>Uji kemampuanmu, lihat rekap nilai langsung, dan kirim ke guru.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TUJUAN PEMBELAJARAN -->
+      <section id="sec-tujuan" class="page-section">
+        <div class="section-header-box">
+          <h2>🎯 Tujuan Pembelajaran</h2>
+          <p>Setelah mempelajari seluruh materi dan menyelesaikan aktivitas, kamu diharapkan mampu:</p>
+        </div>
+        <div class="objectives-grid" id="objectives-list"></div>
+        <div class="bottom-nav-action">
+          <button class="btn-primary" onclick="navigateTo('materi')">Lanjut ke Materi Pembelajaran ➡️</button>
+        </div>
+      </section>
+
+      <!-- 3. MATERI PEMBELAJARAN -->
+      <section id="sec-materi" class="page-section">
+        <div class="section-header-box">
+          <h2>📚 Materi Pembelajaran AI</h2>
+          <p>Pilih Bab di bawah ini untuk membaca materi, melihat alur kerja, dan mencoba simulasi mini.</p>
+        </div>
+
+        <div class="chapter-tabs" id="chapter-tabs"></div>
+        <div id="chapter-content" class="chapter-display"></div>
+      </section>
+
+      <!-- 4. VIDEO PEMBELAJARAN & GOOGLE DOKUMEN -->
+      <section id="sec-video" class="page-section">
+        <div class="section-header-box">
+          <h2>🎬 Video Pembelajaran &amp; Bahan Ajar</h2>
+          <p>Simak penjelasan visual berikut serta akses modul dan lembar kerja yang telah disiapkan gurumu.</p>
+        </div>
+
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/2ePf9rue1Ao" title="Apa itu Kecerdasan Artifisial?" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <h4>1. Pengenalan Kecerdasan Artifisial (AI) untuk Pelajar</h4>
+            <p>Mengenal perbedaan komputer biasa dengan komputer yang dibekali kecerdasan artifisial.</p>
+          </div>
+          <div class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/f_uwKZIAeM0" title="Cara Kerja Machine Learning" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <h4>2. Bagaimana Komputer Belajar dari Data (Machine Learning)?</h4>
+            <p>Visualisasi sederhana bagaimana mesin mengenali gambar kucing dan anjing melalui latihan data.</p>
+          </div>
+        </div>
+
+        <div class="gdocs-panel">
+          <h3>📄 Perangkat Pembelajaran (Google Dokumen)</h3>
+          <p>Klik tombol di bawah ini untuk membuka dokumen pembelajaran dari guru SDIT Fajar Ilahi:</p>
+          <div class="gdocs-buttons">
+            <a id="link-modul" href="#" target="_blank" rel="noopener noreferrer" class="doc-btn doc-blue">
+              📘 Buka Modul Pembelajaran
+            </a>
+            <a id="link-lkpd" href="#" target="_blank" rel="noopener noreferrer" class="doc-btn doc-green">
+              📝 Buka Lembar Kerja Peserta Didik (LKPD)
+            </a>
+            <a id="link-tambahan" href="#" target="_blank" rel="noopener noreferrer" class="doc-btn doc-amber">
+              🌟 Buka Materi Tambahan
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. AKTIVITAS INTERAKTIF -->
+      <section id="sec-aktivitas" class="page-section">
+        <div class="section-header-box">
+          <h2>🧩 Aktivitas Interaktif</h2>
+          <p>Selesaikan kelima tantangan interaktif berikut untuk melatih pemahamanmu secara langsung!</p>
+        </div>
+
+        <div class="activity-tabs">
+          <button class="act-tab active" data-act="1">1. Kelompokkan AI</button>
+          <button class="act-tab" data-act="2">2. Urutan Cara Kerja</button>
+          <button class="act-tab" data-act="3">3. Cocokkan Istilah</button>
+          <button class="act-tab" data-act="4">4. Detektif Data &amp; Pola</button>
+          <button class="act-tab" data-act="5">5. Analisis Ilustrasi</button>
+        </div>
+
+        <div id="activity-workspace" class="workspace-card"></div>
+      </section>
+
+      <!-- 6. PERMAINAN EDUKASI -->
+      <section id="sec-permainan" class="page-section">
+        <div class="section-header-box">
+          <h2>🎮 Zona Permainan Edukasi</h2>
+          <p>Pilih permainan dan raih skor setinggi mungkin!</p>
+        </div>
+
+        <div class="game-selector">
+          <button class="game-select-btn active" data-game="1">🤖 Game 1: Tebak Teknologi AI</button>
+          <button class="game-select-btn" data-game="2">🔗 Game 2: Pasangkan Istilah AI</button>
+          <button class="game-select-btn" data-game="3">⚙️ Game 3: Susun Alur AI</button>
+        </div>
+
+        <div id="game-arena" class="workspace-card"></div>
+      </section>
+
+      <!-- 7. KUIS INTERAKTIF -->
+      <section id="sec-kuis" class="page-section">
+        <div class="section-header-box">
+          <h2>📝 Kuis Interaktif (10 Soal Latihan)</h2>
+          <p>Jawab setiap soal dan lihat langsung penjelasan jawabannya. Nilai kuis akan tersimpan otomatis untuk laporan evaluasimu!</p>
+        </div>
+        <div id="quiz-container" class="workspace-card"></div>
+      </section>
+
+      <!-- 8. EVALUASI PEMBELAJARAN & REKAP NILAI LANGSUNG -->
+      <section id="sec-evaluasi" class="page-section">
+        <div class="section-header-box">
+          <h2>🏆 Evaluasi Akhir Pembelajaran &amp; Rekap Nilai Langsung</h2>
+          <p>Isi identitasmu dengan benar, kerjakan 10 soal evaluasi. Hasil langsung muncul di Rekap Nilai di bawah dan dikirim ke Google Spreadsheet Guru.</p>
+        </div>
+
+        <div id="eval-container" class="workspace-card"></div>
+
+        <!-- PANEL REKAP NILAI LANGSUNG -->
+        <div id="live-recap-panel" class="recap-panel">
+          <div class="recap-header">
+            <div>
+              <h3>📊 Rekap Nilai Langsung (Evaluasi Kelas VI)</h3>
+              <p style="font-size:0.92rem; color:var(--text-muted);">Tercatat otomatis setiap ada evaluasi yang diselesaikan di perangkat ini.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn-outline" onclick="exportRecapCSV()">⬇️ Unduh CSV</button>
+              <button class="btn-danger" onclick="clearLocalRecap()">🗑️ Hapus Rekap Lokal</button>
+            </div>
+          </div>
+
+          <div class="recap-stats">
+            <div class="stat-box">
+              <div class="stat-val" id="stat-total-students">0</div>
+              <div class="stat-label">Jumlah Peserta Tercatat</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-avg-eval">0</div>
+              <div class="stat-label">Rata-Rata Nilai Evaluasi</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="stat-high-eval">0</div>
+              <div class="stat-label">Nilai Evaluasi Tertinggi</div>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="recap-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Peserta Didik</th>
+                  <th>Kelas</th>
+                  <th>Tanggal</th>
+                  <th>Nilai Kuis</th>
+                  <th>Nilai Evaluasi</th>
+                  <th>Benar / Salah</th>
+                  <th>Predikat</th>
+                </tr>
+              </thead>
+              <tbody id="recap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. PROFIL PENGEMBANG -->
+      <section id="sec-profil" class="page-section">
+        <div class="profile-card">
+          <div class="profile-avatar">👩‍🏫</div>
+          <h2>Profil Pengembang Media</h2>
+          <p class="profile-role">Guru Koding dan Kecerdasan Artifisial • SDIT Fajar Ilahi</p>
+          <div class="profile-details">
+            <div class="detail-row"><strong>Judul Media:</strong> Ayo Mengenal Kecerdasan Artifisial (AI)</div>
+            <div class="detail-row"><strong>Sasaran:</strong> Peserta Didik Kelas VI Sekolah Dasar</div>
+            <div class="detail-row"><strong>Instansi:</strong> SDIT Fajar Ilahi</div>
+            <div class="detail-row"><strong>Teknologi:</strong> HTML5, CSS3, JavaScript, Google Apps Script, Google Spreadsheet &amp; Google Dokumen</div>
+            <div class="detail-row"><strong>Tujuan Pengembangan:</strong> Menghadirkan pengalaman belajar Koding dan AI yang aktif, kontekstual, menyenangkan, serta menanamkan adab dan etika digital Islami dalam pemanfaatan teknologi.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* ========================================================================
+       KONFIGURASI INTEGRASI GOOGLE SPREADSHEET & GOOGLE DOKUMEN
+       ======================================================================== */
+    const CONFIG = {
+      APPS_SCRIPT_URL: "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI",
+      GOOGLE_DOCS_MODUL: "https://docs.google.com/document/d/GANTI_ID_MODUL/edit",
+      GOOGLE_DOCS_LKPD: "https://docs.google.com/document/d/GANTI_ID_LKPD/edit",
+      GOOGLE_DOCS_TAMBAHAN: "https://docs.google.com/document/d/GANTI_ID_TAMBAHAN/edit",
+      STORAGE_KEY: "sdit_fajar_ilahi_ai_recap_v1"
+    };
+
+    /* ========================================================================
+       SISTEM EFEK SUARA (WEB AUDIO API)
+       ======================================================================== */
+    let soundEnabled = true;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = AudioContextClass ? new AudioContextClass() : null;
+
+    function playTone(freq, type = "sine", duration = 0.15) {
+      if (!soundEnabled || !audioCtx) return;
+      try {
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Abaikan jika browser memblokir audio
+      }
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, "triangle", 0.12);
+      setTimeout(() => playTone(659.25, "triangle", 0.18), 110);
+    }
+
+    function playErrorSound() {
+      playTone(220, "sawtooth", 0.22);
+    }
+
+    /* ========================================================================
+       DATA PEMBELAJARAN
+       ======================================================================== */
+    const OBJECTIVES = [
+      "Memahami pengertian kecerdasan artifisial secara sederhana.",
+      "Mengenal sejarah perkembangan kecerdasan artifisial dari masa ke masa.",
+      "Memahami pondasi atau dasar-dasar pembentuk kecerdasan artifisial.",
+      "Mengenal data sebagai bahan utama pembelajaran bagi AI.",
+      "Memahami cara AI mengenali pola dari berbagai contoh informasi.",
+      "Mengetahui cara kerja AI secara sederhana (Input, Proses, Output).",
+      "Mengidentifikasi berbagai contoh AI dalam kehidupan sehari-hari.",
+      "Memahami manfaat, risiko, serta etika penggunaan AI secara bijak."
+    ];
+
+    const CHAPTERS = [
+      {
+        id: 1,
+        tab: "BAB 1: Mengenal AI",
+        title: "BAB 1: Mengenal Kecerdasan Artifisial (AI)",
+        html: `
+          <div class="concept-box">
+            <h4>🤖 Apa itu Kecerdasan Artifisial (Artificial Intelligence)?</h4>
+            <p><strong>Kecerdasan Artifisial (AI)</strong> adalah kemampuan program komputer atau mesin yang dibuat oleh manusia agar dapat meniru cara berpikir manusia, seperti belajar dari contoh, mengenali gambar atau suara, serta mengambil keputusan sederhana.</p>
+          </div>
+
+          <div class="concept-box">
+            <h4>⚖️ Perbedaan Kecerdasan Manusia dan AI</h4>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>Kecerdasan Manusia</th>
+                  <th>Kecerdasan Artifisial (AI)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Asal Usul</strong></td>
+                  <td>Anugerah Tuhan Yang Maha Esa</td>
+                  <td>Buatan dan program dari manusia</td>
+                </tr>
+                <tr>
+                  <td><strong>Perasaan &amp; Iman</strong></td>
+                  <td>Memiliki empati, akhlak, iman, dan hati nurani</td>
+                  <td>Tidak memiliki perasaan maupun keimanan</td>
+                </tr>
+                <tr>
+                  <td><strong>Kecepatan Hitung</strong></td>
+                  <td>Bisa lelah jika menghitung jutaan data</td>
+                  <td>Sangat cepat mengolah jutaan data tanpa lelah</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept-box">
+            <h4>⏳ Sejarah Singkat Perkembangan AI</h4>
+            <p>• <strong>Tahun 1950:</strong> Alan Turing memperkenalkan pertanyaan terkenal: <em>"Bisakah mesin berpikir?"</em> (Uji Turing).<br>
+            • <strong>Tahun 1956:</strong> Istilah <em>Artificial Intelligence</em> pertama kali diperkenalkan oleh John McCarthy.<br>
+            • <strong>Tahun 1997:</strong> Komputer AI bernama <em>Deep Blue</em> berhasil mengalahkan juara dunia catur.<br>
+            • <strong>Sekarang:</strong> AI hadir di ponsel, asisten suara, penerjemah bahasa, dan aplikasi belajar siswa.</p>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        tab: "BAB 2: Pondasi AI",
+        title: "BAB 2: Pondasi Kecerdasan Artifisial",
+        html: `
+          <div class="concept-box">
+            <h4>1️⃣ Data</h4>
+            <p><strong>Data</strong> adalah kumpulan informasi (berupa gambar, teks, suara, atau angka) yang digunakan AI untuk belajar. Tanpa data, AI tidak bisa menjadi pintar.</p>
+          </div>
+          <div class="concept-box">
+            <h4>2️⃣ Algoritma</h4>
+            <p><strong>Algoritma</strong> adalah urutan langkah-langkah logis atau aturan yang disusun untuk menyelesaikan suatu masalah, mirip seperti resep memasak.</p>
+          </div>
+          <div class="concept-box">
+            <h4>3️⃣ Pembelajaran Mesin (Machine Learning)</h4>
+            <p><strong>Machine Learning</strong> adalah cara komputer belajar dari banyak contoh data tanpa harus diprogram satu per satu untuk setiap kemungkinan.</p>
+          </div>
+          <div class="concept-box">
+            <h4>4️⃣ Pengenalan Pola (Pattern Recognition)</h4>
+            <p><strong>Pengenalan Pola</strong> adalah kemampuan AI menemukan ciri khas yang berulang. Misalnya, kucing punya kumis, telinga runcing, dan suara mengeong.</p>
+          </div>
+          <div class="concept-box">
+            <h4>5️⃣ Model AI &amp; Alur Input – Proses – Output</h4>
+            <p><strong>Model AI</strong> adalah "otak pintar" yang terbentuk setelah AI selesai dilatih menggunakan data. Cara kerjanya mengikuti alur:</p>
+            <div class="flow-diagram">
+              <div class="flow-node">📥 INPUT<br><small>(Data Masuk)</small></div>
+              <span>➡️</span>
+              <div class="flow-node">⚙️ PROSES<br><small>(Model AI &amp; Pola)</small></div>
+              <span>➡️</span>
+              <div class="flow-node">📤 OUTPUT<br><small>(Hasil / Prediksi)</small></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        tab: "BAB 3: Cara Kerja AI",
+        title: "BAB 3: Cara Kerja Kecerdasan Artifisial",
+        html: `
+          <div class="concept-box">
+            <h4>🔄 4 Tahap Cara Kerja AI</h4>
+            <p>1. <strong>Menerima Data (Input):</strong> AI menangkap masukan dari kamera, mikrofon, atau ketikan teks.<br>
+            2. <strong>Mempelajari Data (Training):</strong> AI dilatih dengan ribuan contoh data.<br>
+            3. <strong>Mengenali Pola:</strong> AI mencocokkan ciri-ciri masukan baru dengan pola yang sudah dipelajari.<br>
+            4. <strong>Menghasilkan Jawaban/Prediksi (Output):</strong> AI menampilkan hasil terbaik.</p>
+          </div>
+
+          <div class="sim-box">
+            <h4>🧪 Simulasi Mini: Latih AI Mengenali Buah!</h4>
+            <p>Klik salah satu ciri buah di bawah ini untuk melihat bagaimana Model AI memprediksi jawabannya:</p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+              <button class="btn-outline" onclick="runMiniSim('Warna kuning, bentuk melengkung, kulit dikupas')">🍌 Ciri A: Kuning &amp; Melengkung</button>
+              <button class="btn-outline" onclick="runMiniSim('Warna merah/hijau, bentuk bulat, tekstur renyah')">🍎 Ciri B: Bulat &amp; Renyah</button>
+              <button class="btn-outline" onclick="runMiniSim('Kulit berduri tajam, aroma sangat kuat')">🍈 Ciri C: Berduri Tajam</button>
+            </div>
+            <div id="mini-sim-result" class="feedback-banner feedback-ok" style="margin-top:12px;">
+              Pilih salah satu tombol ciri buah di atas untuk menguji prediksi AI!
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        tab: "BAB 4: Contoh AI",
+        title: "BAB 4: Contoh AI dalam Kehidupan Sehari-hari",
+        html: `
+          <div class="quick-grid">
+            <div class="concept-box">
+              <h4>🎙️ Asisten Suara</h4>
+              <p>Seperti Google Assistant atau Siri yang mengenali perintah suara manusia untuk menyalakan alarm atau mencari informasi.</p>
+            </div>
+            <div class="concept-box">
+              <h4>🌐 Penerjemah Bahasa</h4>
+              <p>Seperti Google Translate yang mampu menerjemahkan bahasa Indonesia ke bahasa Arab atau Inggris secara cepat.</p>
+            </div>
+            <div class="concept-box">
+              <h4>📺 Rekomendasi Video</h4>
+              <p>Sistem di YouTube yang menyarankan video pembelajaran atau kartun edukasi sesuai riwayat tontonanmu.</p>
+            </div>
+            <div class="concept-box">
+              <h4>🤳 Pengenalan Wajah</h4>
+              <p>Fitur membuka kunci layar ponsel (Face Unlock) dengan mengenali pola wajah pemiliknya.</p>
+            </div>
+            <div class="concept-box">
+              <h4>💬 Chatbot Edukasi</h4>
+              <p>Program percakapan pintar yang dapat menjawab pertanyaan siswa seputar pelajaran.</p>
+            </div>
+            <div class="concept-box">
+              <h4>📱 Aplikasi Belajar Pintar</h4>
+              <p>Aplikasi latihan soal yang menyesuaikan tingkat kesulitan soal dengan kemampuan siswa.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        tab: "BAB 5: Bijak Menggunakan AI",
+        title: "BAB 5: Manfaat dan Penggunaan AI yang Bijak",
+        html: `
+          <div class="concept-box">
+            <h4>🌟 Manfaat Positif AI</h4>
+            <p>• Membantu memahami materi pelajaran yang sulit.<br>
+            • Mempermudah pekerjaan sehari-hari manusia.<br>
+            • Menghemat waktu dalam mencari referensi dan menerjemahkan bahasa.</p>
+          </div>
+          <div class="concept-box" style="border-color:#f59e0b; background:#fffbeb;">
+            <h4>🛡️ Aturan Bijak &amp; Aman Menggunakan AI (Untuk Siswa SDIT Fajar Ilahi)</h4>
+            <p>1. <strong>Jaga Privasi &amp; Data Pribadi:</strong> Jangan pernah membagikan alamat rumah, nomor telepon, kata sandi, atau foto pribadi ke aplikasi AI sembarangan.<br>
+            2. <strong>Periksa Kebenaran Informasi:</strong> AI bisa saja salah (halusinasi). Selalu cek ulang jawaban AI dengan buku pelajaran atau tanyakan kepada guru.<br>
+            3. <strong>Tidak Bergantung Sepenuhnya:</strong> Gunakan AI untuk membantu belajar, bukan untuk menyalin tugas tanpa berpikir.<br>
+            4. <strong>Bertanggung Jawab &amp; Berakhlak:</strong> Gunakan teknologi hanya untuk hal yang baik, jujur, dan bermanfaat.</p>
+          </div>
+        `
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        level: "Mudah",
+        q: "Kepanjangan dari AI dalam dunia teknologi adalah...",
+        options: ["Auto Internet", "Artificial Intelligence", "Active Information", "Aplikasi Indonesia"],
+        answer: 1,
+        explain: "AI adalah singkatan dari Artificial Intelligence, yang dalam bahasa Indonesia berarti Kecerdasan Artifisial."
+      },
+      {
+        level: "Mudah",
+        q: "Bahan utama yang dibutuhkan oleh AI agar dapat belajar dan menjadi pintar adalah...",
+        options: ["Baterai besar", "Data", "Kertas gambar", "Kabel panjang"],
+        answer: 1,
+        explain: "AI belajar dari kumpulan data (gambar, suara, teks, angka) untuk menemukan pola."
+      },
+      {
+        level: "Mudah",
+        q: "Contoh penggunaan AI yang membantu kita menerjemahkan bahasa Arab ke bahasa Indonesia adalah...",
+        options: ["Kalkulator biasa", "Penerjemah bahasa digital", "Jam dinding", "Lampu belajar"],
+        answer: 1,
+        explain: "Aplikasi penerjemah bahasa modern menggunakan AI untuk memahami struktur kalimat antarbahasa."
+      },
+      {
+        level: "Mudah",
+        q: "Urutan langkah-langkah logis untuk menyelesaikan masalah dalam pemrograman dan AI disebut...",
+        options: ["Monitor", "Algoritma", "Kamera", "Speaker"],
+        answer: 1,
+        explain: "Algoritma adalah urutan langkah sistematis yang diikuti komputer untuk menyelesaikan tugas."
+      },
+      {
+        level: "Sedang",
+        q: "Kemampuan AI untuk mengenali ciri khas berulang, seperti membedakan wajah kucing dan kelinci, disebut...",
+        options: ["Pengenalan Pola (Pattern Recognition)", "Pengisian Daya", "Pencetakan Dokumen", "Penyimpanan Kabel"],
+        answer: 0,
+        explain: "Pengenalan pola membantu AI mengelompokkan objek berdasarkan ciri-ciri yang sering muncul."
+      },
+      {
+        level: "Sedang",
+        q: "Urutan alur kerja sistem kecerdasan artifisial yang benar adalah...",
+        options: ["Output → Proses → Input", "Proses → Output → Input", "Input → Proses → Output", "Input → Output → Proses"],
+        answer: 2,
+        explain: "AI selalu menerima masukan (Input), mengolahnya dengan model AI (Proses), lalu menghasilkan jawaban (Output)."
+      },
+      {
+        level: "Sedang",
+        q: "Manakah di antara benda berikut yang BUKAN merupakan contoh teknologi AI?",
+        options: ["Asisten suara di ponsel", "Fitur buka kunci layar dengan wajah", "Kipas angin listrik biasa dengan tombol putar", "Sistem rekomendasi video di YouTube"],
+        answer: 2,
+        explain: "Kipas angin biasa hanya bekerja sesuai sakelar listrik tanpa proses belajar dari data."
+      },
+      {
+        level: "Sedang",
+        q: "Hasil akhir dari proses pelatihan AI menggunakan ribuan data sehingga siap digunakan memprediksi disebut...",
+        options: ["Model AI", "Keyboard", "Mouse", "Proyektor"],
+        answer: 0,
+        explain: "Model AI adalah hasil pembelajaran mesin dari data latih yang siap dipakai mengenali data baru."
+      },
+      {
+        level: "Menantang",
+        q: "Mengapa kita tetap harus memeriksa kembali jawaban yang diberikan oleh Chatbot AI?",
+        options: ["Karena AI selalu benar 100%", "Karena AI bisa keliru jika datanya kurang tepat", "Karena AI memiliki perasaan sedih", "Karena AI tidak memakai listrik"],
+        answer: 1,
+        explain: "AI bekerja berdasarkan pola data sehingga terkadang bisa memberikan informasi yang kurang akurat."
+      },
+      {
+        level: "Menantang",
+        q: "Sikap paling bijak bagi siswa kelas VI SDIT Fajar Ilahi saat menggunakan AI untuk mengerjakan tugas adalah...",
+        options: ["Menyalin seluruh jawaban AI tanpa membacanya", "Membagikan alamat lengkap dan kata sandi ke AI", "Menggunakan AI untuk memahami konsep lalu menulis dengan pemahaman sendiri", "Mengandalkan AI untuk semua keputusan hidup"],
+        answer: 2,
+        explain: "AI sebaiknya menjadi teman diskusi belajar yang membantu pemahaman, tetap menjaga kejujuran dan privasi."
+      }
+    ];
+
+    const EVAL_QUESTIONS = [
+      {
+        q: "1. Perbedaan utama antara kecerdasan manusia dan kecerdasan artifisial (AI) adalah...",
+        options: [
+          "AI memiliki perasaan dan akhlak, sedangkan manusia tidak",
+          "Manusia memiliki hati nurani dan keimanan, sedangkan AI hanyalah program buatan manusia",
+          "AI diciptakan oleh alam, sedangkan manusia diciptakan komputer",
+          "Manusia tidak bisa belajar dari pengalaman"
+        ],
+        answer: 1
+      },
+      {
+        q: "2. Tokoh ilmuwan yang pada tahun 1950 mengajukan pertanyaan 'Bisakah mesin berpikir?' adalah...",
+        options: ["Alan Turing", "Thomas Alva Edison", "Isaac Newton", "Alexander Graham Bell"],
+        answer: 0
+      },
+      {
+        q: "3. Teknologi yang membuat komputer mampu belajar dari kumpulan contoh data tanpa diprogram satu per satu disebut...",
+        options: ["Machine Learning", "Hardware", "Printer", "Flashdisk"],
+        answer: 0
+      },
+      {
+        q: "4. Ketika kamu berbicara kepada asisten suara di ponsel untuk menanyakan jadwal shalat, suara kamu berperan sebagai...",
+        options: ["Output", "Input", "Baterai", "Layar"],
+        answer: 1
+      },
+      {
+        q: "5. Fitur kamera ponsel yang otomatis menandai wajah teman saat berfoto memanfaatkan teknologi AI berupa...",
+        options: ["Pengenalan wajah (Face Recognition)", "Pengatur kecerahan layar", "Penghitung langkah kaki", "Pengingat baterai lemah"],
+        answer: 0
+      },
+      {
+        q: "6. Jika sebuah AI dilatih hanya dengan 2 foto buah apel, maka kemungkinan besar yang terjadi adalah...",
+        options: [
+          "AI langsung mengenali semua jenis buah di dunia",
+          "AI kurang akurat mengenali apel dengan warna atau bentuk berbeda karena datanya terlalu sedikit",
+          "AI berubah menjadi robot sungguhan",
+          "AI tidak membutuhkan algoritma lagi"
+        ],
+        answer: 1
+      },
+      {
+        q: "7. Manakah pasangan teknologi dan manfaat AI yang paling tepat?",
+        options: [
+          "Rekomendasi video – Menyarankan tontonan yang sesuai minat belajar",
+          "Kalkulator saku – Mengenali emosi wajah manusia",
+          "Lampu senter – Menerjemahkan bahasa asing otomatis",
+          "Penggaris kayu – Menghitung pola cuaca"
+        ],
+        answer: 0
+      },
+      {
+        q: "8. Data pribadi berikut ini TIDAK BOLEH dibagikan sembarangan saat menggunakan aplikasi AI, kecuali...",
+        options: ["Nomor telepon orang tua", "Alamat lengkap rumah", "Pertanyaan tentang cara kerja fotosintesis", "Kata sandi akun email"],
+        answer: 2
+      },
+      {
+        q: "9. Dalam alur kerja AI, tahap mencocokkan data baru dengan pola yang telah dipelajari terjadi pada bagian...",
+        options: ["Proses", "Kabel daya", "Casing ponsel", "Tombol volume"],
+        answer: 0
+      },
+      {
+        q: "10. Manfaat utama mempelajari Kecerdasan Artifisial sejak kelas VI SD adalah...",
+        options: [
+          "Agar bisa menggantikan peran guru dan orang tua",
+          "Agar menjadi pengguna teknologi yang cerdas, kritis, kreatif, dan bertanggung jawab",
+          "Agar tidak perlu belajar membaca buku lagi",
+          "Agar bisa bermain game sepanjang hari"
+        ],
+        answer: 1
+      }
+    ];
+
+    /* ========================================================================
+       STATE APLIKASI & REKAP NILAI LANGSUNG
+       ======================================================================== */
+    let savedQuizScore = null;
+    let quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+    let recapRecords = [];
+
+    function showNotice(elId, message, isError = false) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.className = `feedback-banner ${isError ? "feedback-warn" : "feedback-ok"}`;
+      el.innerHTML = message;
+    }
+
+    function loadRecapFromStorage() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        recapRecords = raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        recapRecords = [];
+      }
+      renderRecapTable();
+    }
+
+    function saveRecapToStorage() {
+      try {
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(recapRecords));
+      } catch (err) {
+        // Abaikan jika storage penuh
+      }
+    }
+
+    function renderRecapTable() {
+      const tbody = document.getElementById("recap-tbody");
+      const totalEl = document.getElementById("stat-total-students");
+      const avgEl = document.getElementById("stat-avg-eval");
+      const highEl = document.getElementById("stat-high-eval");
+
+      totalEl.textContent = recapRecords.length;
+
+      if (recapRecords.length === 0) {
+        avgEl.textContent = "0";
+        highEl.textContent = "0";
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align:center; padding:20px; color:var(--text-muted);">
+              Belum ada data nilai evaluasi yang masuk. Selesaikan Evaluasi Akhir di atas untuk melihat rekap nilai langsung!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const sumEval = recapRecords.reduce((acc, r) => acc + Number(r.nilaiEvaluasi || 0), 0);
+      const maxEval = Math.max(...recapRecords.map((r) => Number(r.nilaiEvaluasi || 0)));
+      avgEl.textContent = (sumEval / recapRecords.length).toFixed(1);
+      highEl.textContent = maxEval;
+
+      tbody.innerHTML = recapRecords
+        .map(
+          (r, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(r.nama)}</strong></td>
+            <td>${escapeHtml(r.kelas)}</td>
+            <td>${escapeHtml(r.tanggal)}</td>
+            <td>${r.nilaiKuis}</td>
+            <td><strong>${r.nilaiEvaluasi}</strong></td>
+            <td>${r.jumlahBenar} / ${r.jumlahSalah}</td>
+            <td><span class="badge-predikat">${escapeHtml(r.predikat)}</span></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function clearLocalRecap() {
+      recapRecords = [];
+      saveRecapToStorage();
+      renderRecapTable();
+      playTone(300, "sine", 0.12);
+    }
+
+    function exportRecapCSV() {
+      if (recapRecords.length === 0) {
+        showNotice("eval-result-area", "ℹ️ Belum ada data rekap untuk diunduh.", true);
+        return;
+      }
+      const headers = ["No", "Nama Peserta Didik", "Kelas", "Tanggal", "Nilai Kuis", "Nilai Evaluasi", "Jumlah Benar", "Jumlah Salah", "Predikat"];
+      const rows = recapRecords.map((r, i) => [
+        i + 1,
+        `"${String(r.nama).replace(/"/g, '""')}"`,
+        `"${String(r.kelas).replace(/"/g, '""')}"`,
+        `"${String(r.tanggal).replace(/"/g, '""')}"`,
+        r.nilaiKuis,
+        r.nilaiEvaluasi,
+        r.jumlahBenar,
+        r.jumlahSalah,
+        `"${String(r.predikat).replace(/"/g, '""')}"`
+      ]);
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rekap-nilai-ai-kelas6-sdit-fajar-ilahi.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      playSuccessSound();
+    }
+
+    /* ========================================================================
+       INISIALISASI HALAMAN
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("btn-start").addEventListener("click", () => {
+        playSuccessSound();
+        document.getElementById("splash-screen").classList.add("hidden");
+        document.getElementById("main-app").classList.remove("hidden");
+      });
+
+      document.getElementById("btn-sound").addEventListener("click", (e) => {
+        soundEnabled = !soundEnabled;
+        e.target.textContent = soundEnabled ? "🔊" : "🔇";
+      });
+
+      document.getElementById("btn-menu-toggle").addEventListener("click", () => {
+        document.getElementById("main-nav").classList.toggle("open");
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => navigateTo(btn.dataset.target));
+      });
+
+      renderObjectives();
+      renderChapters();
+
+      document.getElementById("link-modul").href = CONFIG.GOOGLE_DOCS_MODUL;
+      document.getElementById("link-lkpd").href = CONFIG.GOOGLE_DOCS_LKPD;
+      document.getElementById("link-tambahan").href = CONFIG.GOOGLE_DOCS_TAMBAHAN;
+
+      setupActivityTabs();
+      loadActivity(1);
+
+      setupGameTabs();
+      loadGame(1);
+
+      renderQuiz();
+      renderEvaluationForm();
+      loadRecapFromStorage();
+    });
+
+    function navigateTo(sectionId) {
+      playTone(440, "sine", 0.08);
+      document.querySelectorAll(".page-section").forEach((sec) => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.target === sectionId);
+      });
+      const target = document.getElementById(`sec-${sectionId}`);
+      if (target) target.classList.add("active");
+      document.getElementById("main-nav").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderObjectives() {
+      const container = document.getElementById("objectives-list");
+      container.innerHTML = OBJECTIVES.map(
+        (obj, idx) => `
+          <div class="obj-item">
+            <div class="obj-num">${idx + 1}</div>
+            <div>${obj}</div>
+          </div>
+        `
+      ).join("");
+    }
+
+    function renderChapters() {
+      const tabsEl = document.getElementById("chapter-tabs");
+      tabsEl.innerHTML = CHAPTERS.map(
+        (ch, i) => `<button class="chap-btn ${i === 0 ? "active" : ""}" data-chap="${ch.id}">${ch.tab}</button>`
+      ).join("");
+
+      tabsEl.querySelectorAll(".chap-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playTone(480, "sine", 0.08);
+          tabsEl.querySelectorAll(".chap-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          showChapter(Number(btn.dataset.chap));
+        });
+      });
+
+      showChapter(1);
+    }
+
+    function showChapter(id) {
+      const chap = CHAPTERS.find((c) => c.id === id);
+      document.getElementById("chapter-content").innerHTML = `
+        <h3 class="chap-title">${chap.title}</h3>
+        ${chap.html}
+      `;
+    }
+
+    function runMiniSim(ciri) {
+      playSuccessSound();
+      const res = document.getElementById("mini-sim-result");
+      let prediksi = "Buah Pisang (Akurasi Pola: 97%)";
+      if (ciri.includes("Bulat")) prediksi = "Buah Apel (Akurasi Pola: 95%)";
+      if (ciri.includes("Berduri")) prediksi = "Buah Durian (Akurasi Pola: 99%)";
+
+      res.innerHTML = `📥 <strong>Input:</strong> ${ciri}<br>⚙️ <strong>Proses:</strong> Mencocokkan dengan Model AI Buah...<br>📤 <strong>Output Prediksi AI:</strong> ${prediksi}`;
+    }
+
+    /* ========================================================================
+       5 AKTIVITAS INTERAKTIF
+       ======================================================================== */
+    function setupActivityTabs() {
+      document.querySelectorAll(".act-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          playTone(460, "sine", 0.08);
+          document.querySelectorAll(".act-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          loadActivity(Number(tab.dataset.act));
+        });
+      });
+    }
+
+    function loadActivity(num) {
+      const box = document.getElementById("activity-workspace");
+
+      if (num === 1) {
+        const items = [
+          { name: "🎙️ Asisten Suara (Google Assistant)", isAI: true },
+          { name: "🪑 Kursi Kayu Lipat", isAI: false },
+          { name: "🤳 Buka Kunci Ponsel dengan Wajah", isAI: true },
+          { name: "✏️ Pensil Mekanik", isAI: false },
+          { name: "🌐 Penerjemah Bahasa Otomatis", isAI: true }
+        ];
+        window.act1State = {};
+        window.act1Items = items;
+        box.innerHTML = `
+          <h3>Aktivitas 1: Kelompokkan Contoh Teknologi AI dan Bukan AI</h3>
+          <p style="margin-bottom:14px;">Klik pilihan <strong>Teknologi AI</strong> atau <strong>Bukan AI</strong> pada setiap benda berikut:</p>
+          ${items.map((it, idx) => `
+            <div class="item-chip">
+              <span><strong>${it.name}</strong></span>
+              <div class="choice-group">
+                <button class="mini-toggle" id="a1-${idx}-yes" onclick="setAct1(${idx}, true)">🤖 Teknologi AI</button>
+                <button class="mini-toggle" id="a1-${idx}-no" onclick="setAct1(${idx}, false)">📦 Bukan AI</button>
+              </div>
+            </div>
+          `).join("")}
+          <button class="btn-primary" onclick="checkAct1()">Periksa Jawaban</button>
+          <div id="act1-fb"></div>
+        `;
+      } else if (num === 2) {
+        window.act2Order = [
+          "3. AI mengenali pola dari ciri-ciri data",
+          "1. AI menerima data masukan (Input)",
+          "4. AI menghasilkan jawaban atau prediksi (Output)",
+          "2. AI mempelajari kumpulan data latih"
+        ];
+        renderAct2();
+      } else if (num === 3) {
+        const pairs = [
+          { term: "Data", def: "Informasi (gambar, teks, suara) untuk melatih AI" },
+          { term: "Algoritma", def: "Urutan langkah logis menyelesaikan masalah" },
+          { term: "Model AI", def: "Hasil pembelajaran AI yang siap membuat prediksi" },
+          { term: "Pengenalan Pola", def: "Kemampuan menemukan ciri khas yang berulang" }
+        ];
+        box.innerHTML = `
+          <h3>Aktivitas 3: Cocokkan Istilah AI dengan Pengertiannya</h3>
+          <p style="margin-bottom:14px;">Pilih pengertian yang paling tepat untuk setiap istilah berikut:</p>
+          ${pairs.map((p, i) => `
+            <div class="item-chip">
+              <strong>${p.term}</strong>
+              <select id="act3-sel-${i}" style="padding:8px 12px; border-radius:10px; border:2px solid #cbd5e1; max-width:100%;">
+                <option value="">-- Pilih Pengertian --</option>
+                <option value="0">Informasi (gambar, teks, suara) untuk melatih AI</option>
+                <option value="1">Urutan langkah logis menyelesaikan masalah</option>
+                <option value="2">Hasil pembelajaran AI yang siap membuat prediksi</option>
+                <option value="3">Kemampuan menemukan ciri khas yang berulang</option>
+              </select>
+            </div>
+          `).join("")}
+          <button class="btn-primary" onclick="checkAct3()">Periksa Pencocokan</button>
+          <div id="act3-fb"></div>
+        `;
+      } else if (num === 4) {
+        box.innerHTML = `
+          <h3>Aktivitas 4: Detektif Data dan Pola</h3>
+          <p style="margin-bottom:12px;">Perhatikan deret pola angka berikut yang dipelajari oleh AI:<br>
+          <strong style="font-size:1.3rem; color:#0284c7;">2 — 4 — 6 — 8 — [ ? ]</strong></p>
+          <div class="form-group" style="max-width:300px;">
+            <label>Angka berikutnya berdasarkan pola di atas adalah:</label>
+            <input type="number" id="act4-input" placeholder="Ketik angka..." />
+          </div>
+          <button class="btn-primary" onclick="checkAct4()">Cek Pola AI</button>
+          <div id="act4-fb"></div>
+        `;
+      } else if (num === 5) {
+        box.innerHTML = `
+          <h3>Aktivitas 5: Analisis Ilustrasi Cara Kerja AI</h3>
+          <div class="concept-box" style="text-align:center;">
+            <div style="font-size:2.4rem;">📷 ➡️ 🤖🧠 ➡️ "Ini adalah Kucing (98%)"</div>
+            <p style="margin-top:8px;">Sebuah kamera ponsel diarahkan ke hewan berbulu, berkumis, dan bertelinga runcing, lalu layar menampilkan tulisan <em>"Ini adalah Kucing"</em>.</p>
+          </div>
+          <p style="font-weight:800; margin-bottom:10px;">Pertanyaan: Mengapa aplikasi kamera tersebut bisa menebak bahwa hewan itu adalah kucing?</p>
+          <div class="options-list">
+            <button class="opt-btn" onclick="checkAct5(false)">A. Karena kamera memiliki mata sungguhan seperti manusia</button>
+            <button class="opt-btn" onclick="checkAct5(true)">B. Karena Model AI sebelumnya sudah dilatih dengan banyak data foto kucing dan mengenali polanya</button>
+            <button class="opt-btn" onclick="checkAct5(false)">C. Karena kucing tersebut berbicara ke mikrofon ponsel</button>
+          </div>
+          <div id="act5-fb"></div>
+        `;
+      }
+    }
+
+    function setAct1(idx, val) {
+      window.act1State[idx] = val;
+      document.getElementById(`a1-${idx}-yes`).classList.toggle("selected", val === true);
+      document.getElementById(`a1-${idx}-no`).classList.toggle("selected", val === false);
+    }
+
+    function checkAct1() {
+      let score = 0;
+      window.act1Items.forEach((it, idx) => {
+        if (window.act1State[idx] === it.isAI) score++;
+      });
+      const fb = document.getElementById("act1-fb");
+      if (score === window.act1Items.length) {
+        playSuccessSound();
+        fb.className = "feedback-banner feedback-ok";
+        fb.textContent = `🎉 Hebat! Kamu berhasil mengelompokkan semua (${score}/${window.act1Items.length}) dengan benar!`;
+      } else {
+        playErrorSound();
+        fb.className = "feedback-banner feedback-warn";
+        fb.textContent = `💡 Benar ${score} dari ${window.act1Items.length}. Ingat: AI adalah teknologi yang bisa belajar dari data, bukan benda mekanik biasa.`;
+      }
+    }
+
+    function renderAct2() {
+      const box = document.getElementById("activity-workspace");
+      box.innerHTML = `
+        <h3>Aktivitas 2: Susun Urutan Cara Kerja AI</h3>
+        <p style="margin-bottom:14px;">Gunakan tombol panah ⬆️ / ⬇️ untuk mengurutkan tahapan kerja AI dari langkah 1 sampai 4:</p>
+        ${window.act2Order.map((step, idx) => `
+          <div class="order-row">
+            <span>${step.substring(3)}</span>
+            <div>
+              <button class="mini-toggle" onclick="moveAct2(${idx}, -1)" ${idx === 0 ? "disabled" : ""}>⬆️</button>
+              <button class="mini-toggle" onclick="moveAct2(${idx}, 1)" ${idx === window.act2Order.length - 1 ? "disabled" : ""}>⬇️</button>
+            </div>
+          </div>
+        `).join("")}
+        <button class="btn-primary" onclick="checkAct2()">Periksa Urutan</button>
+        <div id="act2-fb"></div>
+      `;
+    }
+
+    function moveAct2(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= window.act2Order.length) return;
+      const temp = window.act2Order[idx];
+      window.act2Order[idx] = window.act2Order[target];
+      window.act2Order[target] = temp;
+      renderAct2();
+    }
+
+    function checkAct2() {
+      const isCorrect =
+        window.act2Order[0].startsWith("1.") &&
+        window.act2Order[1].startsWith("2.") &&
+        window.act2Order[2].startsWith("3.") &&
+        window.act2Order[3].startsWith("4.");
+      const fb = document.getElementById("act2-fb");
+      if (isCorrect) {
+        playSuccessSound();
+        fb.className = "feedback-banner feedback-ok";
+        fb.textContent = "🎉 Tepat sekali! Alur kerja AI dimulai dari menerima data, mempelajari data, mengenali pola, lalu menghasilkan output.";
+      } else {
+        playErrorSound();
+        fb.className = "feedback-banner feedback-warn";
+        fb.textContent = "🔄 Urutannya belum tepat. Coba pastikan 'menerima data masukan' berada di posisi paling atas!";
+      }
+    }
+
+    function checkAct3() {
+      let correct = 0;
+      for (let i = 0; i < 4; i++) {
+        if (document.getElementById(`act3-sel-${i}`).value === String(i)) correct++;
+      }
+      const fb = document.getElementById("act3-fb");
+      if (correct === 4) {
+        playSuccessSound();
+        fb.className = "feedback-banner feedback-ok";
+        fb.textContent = "🌟 Luar biasa! Semua istilah AI berhasil kamu pasangkan dengan tepat.";
+      } else {
+        playErrorSound();
+        fb.className = "feedback-banner feedback-warn";
+        fb.textContent = `Kamu mencocokkan ${correct} dari 4 istilah dengan tepat. Ayo periksa lagi definisinya!`;
+      }
+    }
+
+    function checkAct4() {
+      const val = Number(document.getElementById("act4-input").value);
+      const fb = document.getElementById("act4-fb");
+      if (val === 10) {
+        playSuccessSound();
+        fb.className = "feedback-banner feedback-ok";
+        fb.textContent = "🎯 Benar! Polanya adalah bilangan genap bertambah +2, sehingga setelah 8 adalah 10.";
+      } else {
+        playErrorSound();
+        fb.className = "feedback-banner feedback-warn";
+        fb.textContent = "❌ Belum tepat. Perhatikan selisih antar angka: 2 ke 4 (+2), 4 ke 6 (+2), 6 ke 8 (+2).";
+      }
+    }
+
+    function checkAct5(isCorrect) {
+      const fb = document.getElementById("act5-fb");
+      if (isCorrect) {
+        playSuccessSound();
+        fb.className = "feedback-banner feedback-ok";
+        fb.textContent = "✅ Benar sekali! AI belajar dari ribuan data gambar kucing sehingga mengenali ciri khasnya.";
+      } else {
+        playErrorSound();
+        fb.className = "feedback-banner feedback-warn";
+        fb.textContent = "💡 Kurang tepat. Ingat kembali Bab 2 & 3: AI mengenali objek berkat latihan data dan pengenalan pola.";
+      }
+    }
+
+    /* ========================================================================
+       3 PERMAINAN EDUKASI
+       ======================================================================== */
+    function setupGameTabs() {
+      document.querySelectorAll(".game-select-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playTone(500, "sine", 0.08);
+          document.querySelectorAll(".game-select-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          loadGame(Number(btn.dataset.game));
+        });
+      });
+    }
+
+    function loadGame(gameId) {
+      const arena = document.getElementById("game-arena");
+
+      if (gameId === 1) {
+        const rounds = [
+          { clue: "Aku bisa diajak mengobrol lewat suara untuk menyetel alarm dan mengecek cuaca. Siapakah aku?", ans: "Asisten Suara", opts: ["Asisten Suara", "Kalkulator", "Papan Tulis"] },
+          { clue: "Aku membuka kunci layar HP cukup dengan memindai wajah pemilikku. Siapakah aku?", ans: "Pengenalan Wajah", opts: ["Pengenalan Wajah", "Lampu Senter", "Jam Pasir"] },
+          { clue: "Aku menyarankan video belajar atau kartun yang kamu sukai di beranda aplikasi. Siapakah aku?", ans: "Sistem Rekomendasi", opts: ["Mesin Fotokopi", "Sistem Rekomendasi", "Kipas Angin"] }
+        ];
+        let idx = 0;
+        let score = 0;
+
+        function renderG1() {
+          if (idx >= rounds.length) {
+            playSuccessSound();
+            arena.innerHTML = `
+              <div class="report-box">
+                <h3>🎉 Game 1 Selesai!</h3>
+                <div class="score-circle">${score}</div>
+                <p>Hebat! Kamu berhasil menebak teknologi AI dengan cermat. Terus tingkatkan pemahamanmu!</p>
+                <button class="btn-primary" style="margin-top:14px;" onclick="loadGame(1)">Main Lagi 🔄</button>
+              </div>
+            `;
+            return;
+          }
+          const r = rounds[idx];
+          arena.innerHTML = `
+            <div class="q-meta"><span>Game 1: Tebak Teknologi AI (${idx + 1}/${rounds.length})</span><span>Skor: ${score}</span></div>
+            <div class="concept-box"><p style="font-size:1.15rem;">🕵️‍♂️ <strong>Petunjuk:</strong> "${r.clue}"</p></div>
+            <div class="options-list">
+              ${r.opts.map((o) => `<button class="opt-btn" onclick="ansG1('${o}')">${o}</button>`).join("")}
+            </div>
+          `;
+        }
+
+        window.ansG1 = (choice) => {
+          if (choice === rounds[idx].ans) {
+            playSuccessSound();
+            score += 100;
+          } else {
+            playErrorSound();
+          }
+          idx++;
+          renderG1();
+        };
+        renderG1();
+      } else if (gameId === 2) {
+        const cards = [
+          { id: 1, text: "Data" },
+          { id: 1, text: "Bahan belajar AI" },
+          { id: 2, text: "Algoritma" },
+          { id: 2, text: "Langkah terurut" },
+          { id: 3, text: "Chatbot" },
+          { id: 3, text: "Teman tanya jawab" }
+        ].sort(() => Math.random() - 0.5);
+
+        let selected = null;
+        let matched = [];
+        let score = 0;
+
+        function renderG2() {
+          if (matched.length === 3) {
+            playSuccessSound();
+            arena.innerHTML = `
+              <div class="report-box">
+                <h3>🏆 Semua Pasangan Cocok!</h3>
+                <div class="score-circle">${score}</div>
+                <p>Ingatan dan pemahamanmu tentang istilah AI sangat tajam!</p>
+                <button class="btn-primary" style="margin-top:14px;" onclick="loadGame(2)">Main Lagi 🔄</button>
+              </div>
+            `;
+            return;
+          }
+          arena.innerHTML = `
+            <div class="q-meta"><span>Game 2: Pasangkan Istilah &amp; Pengertian AI</span><span>Skor: ${score}</span></div>
+            <p style="margin-bottom:14px;">Klik dua kartu yang saling berpasangan (Istilah dan artinya):</p>
+            <div class="quick-grid">
+              ${cards.map((c, i) => {
+                const isDone = matched.includes(c.id);
+                const isSel = selected === i;
+                return `<button class="opt-btn ${isSel ? "selected" : ""} ${isDone ? "correct" : ""}" 
+                  style="text-align:center; min-height:70px;" 
+                  ${isDone ? "disabled" : ""} 
+                  onclick="pickG2(${i})">${c.text}</button>`;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        window.pickG2 = (i) => {
+          if (selected === null) {
+            selected = i;
+            playTone(420, "sine", 0.08);
+            renderG2();
+          } else if (selected !== i) {
+            if (cards[selected].id === cards[i].id) {
+              playSuccessSound();
+              matched.push(cards[i].id);
+              score += 100;
+            } else {
+              playErrorSound();
+            }
+            selected = null;
+            renderG2();
+          }
+        };
+        renderG2();
+      } else if (gameId === 3) {
+        const steps = ["1. Input Data", "2. Latih Model AI", "3. Kenali Pola", "4. Output Prediksi"];
+        let currentStep = 0;
+        let score = 0;
+
+        function renderG3() {
+          if (currentStep >= steps.length) {
+            playSuccessSound();
+            arena.innerHTML = `
+              <div class="report-box">
+                <h3>⚙️ Mesin AI Berhasil Dijalankan!</h3>
+                <div class="score-circle">${score}</div>
+                <p>Kamu berhasil merakit alur kerja kecerdasan artifisial dari awal sampai akhir!</p>
+                <button class="btn-primary" style="margin-top:14px;" onclick="loadGame(3)">Main Lagi 🔄</button>
+              </div>
+            `;
+            return;
+          }
+          const shuffled = [...steps].sort(() => Math.random() - 0.5);
+          arena.innerHTML = `
+            <div class="q-meta"><span>Game 3: Rakit Alur Kerja AI (Tahap ${currentStep + 1} dari 4)</span><span>Skor: ${score}</span></div>
+            <p style="margin-bottom:14px;">Klik tombol tahap ke-<strong>${currentStep + 1}</strong> yang benar untuk menjalankan mesin AI:</p>
+            <div class="quick-grid">
+              ${shuffled.map((s) => `<button class="btn-outline" onclick="pickG3('${s}')">${s.substring(3)}</button>`).join("")}
+            </div>
+            <div id="g3-fb"></div>
+          `;
+        }
+
+        window.pickG3 = (val) => {
+          if (val === steps[currentStep]) {
+            playSuccessSound();
+            score += 100;
+            currentStep++;
+            renderG3();
+          } else {
+            playErrorSound();
+            showNotice("g3-fb", "Ups! Urutan tahapnya belum tepat. Coba ingat lagi alur Input → Latih → Pola → Output!", true);
+          }
+        };
+        renderG3();
+      }
+    }
+
+    /* ========================================================================
+       KUIS INTERAKTIF & EVALUASI AKHIR
+       ======================================================================== */
+    function renderQuiz() {
+      quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+      const container = document.getElementById("quiz-container");
+
+      container.innerHTML = `
+        ${QUIZ_QUESTIONS.map((q, qIdx) => `
+          <div class="question-card" id="q-card-${qIdx}">
+            <div class="q-meta">
+              <span>Soal ${qIdx + 1} dari ${QUIZ_QUESTIONS.length}</span>
+              <span>Tingkat: ${q.level}</span>
+            </div>
+            <div class="q-text">${q.q}</div>
+            <div class="options-list">
+              ${q.options.map((opt, oIdx) => `
+                <button class="opt-btn" id="q-${qIdx}-opt-${oIdx}" onclick="answerQuiz(${qIdx}, ${oIdx})">
+                  ${String.fromCharCode(65 + oIdx)}. ${opt}
+                </button>
+              `).join("")}
+            </div>
+            <div id="q-fb-${qIdx}"></div>
+          </div>
+        `).join("")}
+        <div id="quiz-summary"></div>
+      `;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+
+      const q = QUIZ_QUESTIONS[qIdx];
+      const isCorrect = oIdx === q.answer;
+      const fbEl = document.getElementById(`q-fb-${qIdx}`);
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === q.answer) btn.classList.add("correct");
+        else if (idx === oIdx && !isCorrect) btn.classList.add("wrong");
+      });
+
+      if (isCorrect) {
+        playSuccessSound();
+        fbEl.className = "feedback-banner feedback-ok";
+        fbEl.innerHTML = `✅ <strong>Benar!</strong> ${q.explain}`;
+      } else {
+        playErrorSound();
+        fbEl.className = "feedback-banner feedback-warn";
+        fbEl.innerHTML = `❌ <strong>Kurang tepat.</strong> Jawaban yang benar adalah <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${q.explain}`;
+      }
+
+      if (!quizAnswers.includes(null)) {
+        const correctCount = quizAnswers.filter((ans, idx) => ans === QUIZ_QUESTIONS[idx].answer).length;
+        savedQuizScore = correctCount * 10;
+        document.getElementById("quiz-summary").innerHTML = `
+          <div class="report-box">
+            <h3>🎊 Hasil Kuis Latihan</h3>
+            <div class="score-circle">${savedQuizScore}</div>
+            <p><strong>Jumlah Jawaban Benar:</strong> ${correctCount} dari ${QUIZ_QUESTIONS.length} soal</p>
+            <p style="margin-top:8px;">Nilai kuis ini sudah disimpan dan akan ikut tercatat saat kamu mengerjakan Evaluasi Akhir!</p>
+            <button class="btn-secondary" style="margin-top:14px;" onclick="renderQuiz()">Ulangi Kuis 🔄</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderEvaluationForm() {
+      const container = document.getElementById("eval-container");
+      container.innerHTML = `
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="student-name">Nama Lengkap Peserta Didik *</label>
+            <input type="text" id="student-name" placeholder="Contoh: Ahmad Zaky" required />
+          </div>
+          <div class="form-group">
+            <label for="student-class">Kelas *</label>
+            <select id="student-class">
+              <option value="VI A">VI A - SDIT Fajar Ilahi</option>
+              <option value="VI B">VI B - SDIT Fajar Ilahi</option>
+              <option value="VI C">VI C - SDIT Fajar Ilahi</option>
+              <option value="VI D">VI D - SDIT Fajar Ilahi</option>
+            </select>
+          </div>
+        </div>
+
+        ${EVAL_QUESTIONS.map((item, idx) => `
+          <div class="question-card">
+            <div class="q-text">${item.q}</div>
+            <div class="options-list">
+              ${item.options.map((opt, oIdx) => `
+                <label class="opt-btn" style="display:flex; align-items:center; gap:10px;">
+                  <input type="radio" name="eval-q-${idx}" value="${oIdx}" />
+                  <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+
+        <button id="btn-submit-eval" class="btn-success btn-large" onclick="submitEvaluation()">
+          📤 Selesai &amp; Rekap Nilai
+        </button>
+        <div id="eval-result-area" style="margin-top:20px;"></div>
+      `;
+    }
+
+    async function submitEvaluation() {
+      const name = document.getElementById("student-name").value.trim();
+      const studentClass = document.getElementById("student-class").value;
+      const resultArea = document.getElementById("eval-result-area");
+
+      if (!name) {
+        resultArea.innerHTML = `<div class="feedback-banner feedback-warn">⚠️ Mohon isi <strong>Nama Lengkap</strong> terlebih dahulu ya!</div>`;
+        document.getElementById("student-name").focus();
+        return;
+      }
+
+      let correct = 0;
+      for (let i = 0; i < EVAL_QUESTIONS.length; i++) {
+        const picked = document.querySelector(`input[name="eval-q-${i}"]:checked`);
+        if (!picked) {
+          resultArea.innerHTML = `<div class="feedback-banner feedback-warn">⚠️ Soal nomor ${i + 1} belum dijawab. Yuk lengkapi semua soal!</div>`;
+          return;
+        }
+        if (Number(picked.value) === EVAL_QUESTIONS[i].answer) {
+          correct++;
+        }
+      }
+
+      const wrong = EVAL_QUESTIONS.length - correct;
+      const evalScore = correct * 10;
+      const quizScoreFinal = savedQuizScore !== null ? savedQuizScore : 0;
+      const dateStr = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+
+      let predikat = "Perlu Bimbingan";
+      let motivasi = "Jangan menyerah! Yuk baca kembali Materi Bab 1–5 lalu coba lagi agar nilaimu semakin tinggi.";
+      if (evalScore >= 90) {
+        predikat = "Sangat Baik (Mumtaz)";
+        motivasi = "MasyaAllah, luar biasa! Kamu sudah sangat memahami dasar-dasar Kecerdasan Artifisial dan siap menjadi generasi cerdas berakhlak.";
+      } else if (evalScore >= 75) {
+        predikat = "Baik";
+        motivasi = "Alhamdulillah, hasil yang bagus! Pertahankan semangat belajarmu dan terus eksplorasi teknologi secara bijak.";
+      } else if (evalScore >= 60) {
+        predikat = "Cukup";
+        motivasi = "Usaha yang baik! Ulangi kembali bagian Aktivitas Interaktif untuk memperkuat pemahamanmu.";
+      }
+
+      playSuccessSound();
+
+      const payload = {
+        nama: name,
+        kelas: studentClass,
+        tanggal: dateStr,
+        nilaiKuis: quizScoreFinal,
+        nilaiEvaluasi: evalScore,
+        jumlahBenar: correct,
+        jumlahSalah: wrong,
+        predikat: predikat
+      };
+
+      // Simpan & tampilkan langsung di Rekap Nilai Langsung
+      recapRecords.unshift(payload);
+      saveRecapToStorage();
+      renderRecapTable();
+
+      resultArea.innerHTML = `
+        <div class="report-box">
+          <h3>🏅 Sertifikat Hasil Evaluasi Belajar</h3>
+          <p><strong>Nama Peserta Didik:</strong> ${escapeHtml(name)} | <strong>Kelas:</strong> ${escapeHtml(studentClass)}</p>
+          <div class="score-circle">${evalScore}</div>
+          <p><strong>Predikat:</strong> ${escapeHtml(predikat)}</p>
+          <p><strong>Jawaban Benar:</strong> ${correct} soal | <strong>Jawaban Salah:</strong> ${wrong} soal</p>
+          <p><strong>Nilai Kuis Latihan:</strong> ${quizScoreFinal}</p>
+          <p style="margin-top:12px; font-style:italic;">"${motivasi}"</p>
+          <div id="sync-status" class="feedback-banner feedback-ok" style="margin-top:14px;">
+            ✅ Nilai langsung tercatat di Rekap Nilai! Memeriksa sinkronisasi Google Spreadsheet...
+          </div>
+        </div>
+      `;
+
+      if (CONFIG.APPS_SCRIPT_URL.startsWith("http")) {
+        try {
+          await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          document.getElementById("sync-status").textContent =
+            "✅ Berhasil! Nilai tercatat di Rekap Nilai langsung sekaligus dikirim ke Google Spreadsheet SDIT Fajar Ilahi.";
+        } catch (err) {
+          document.getElementById("sync-status").className = "feedback-banner feedback-warn";
+          document.getElementById("sync-status").textContent =
+            "⚠️ Nilai sudah tersimpan di Rekap Nilai lokal, namun gagal mengirim ke Google Spreadsheet. Periksa koneksi internet.";
+        }
+      } else {
+        document.getElementById("sync-status").textContent =
+          "✅ Nilai langsung tersimpan di Rekap Nilai aplikasi (Mode Lokal / Belum terpasang URL Google Apps Script).";
+      }
+    }
+  </script>
+</body>
+</html>
